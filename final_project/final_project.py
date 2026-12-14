@@ -1,9 +1,9 @@
-"""Crypto trading simulation.
+"""crypto-currency trading simulation!
 
-Each run downloads the latest daily prices from CoinGecko, updates one CSV file
-per coin, runs two trading strategies and saves the results to results.json.
-Each strategy starts with $1000, buys with the whole balance (fractions of a
-coin are allowed) and sells everything.
+trading simulations run on bitcoin, ethereum, litecoin, ripple, bitcoin-cash,
+and dogecoin, all from coingecko. utilizes simple moving avg. & mean reversion, 
+then saves results to results.json. this project applies the approach from the 
+stock trading project to crypto. 
 
 Run with:  python final_project/final_project.py
 """
