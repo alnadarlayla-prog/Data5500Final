@@ -1,0 +1,103 @@
+{
+    "bitcoin": {
+        "simple_moving_average": {
+            "starting_balance": 1000.0,
+            "final_value": 722.22,
+            "profit": -277.78,
+            "return_pct": -27.78,
+            "num_trades": 90
+        },
+        "mean_reversion": {
+            "starting_balance": 1000.0,
+            "final_value": 509.84,
+            "profit": -490.16,
+            "return_pct": -49.02,
+            "num_trades": 28
+        }
+    },
+    "ethereum": {
+        "simple_moving_average": {
+            "starting_balance": 1000.0,
+            "final_value": 659.09,
+            "profit": -340.91,
+            "return_pct": -34.09,
+            "num_trades": 95
+        },
+        "mean_reversion": {
+            "starting_balance": 1000.0,
+            "final_value": 628.93,
+            "profit": -371.07,
+            "return_pct": -37.11,
+            "num_trades": 40
+        }
+    },
+    "litecoin": {
+        "simple_moving_average": {
+            "starting_balance": 1000.0,
+            "final_value": 1001.21,
+            "profit": 1.21,
+            "return_pct": 0.12,
+            "num_trades": 75
+        },
+        "mean_reversion": {
+            "starting_balance": 1000.0,
+            "final_value": 713.69,
+            "profit": -286.31,
+            "return_pct": -28.63,
+            "num_trades": 48
+        }
+    },
+    "ripple": {
+        "simple_moving_average": {
+            "starting_balance": 1000.0,
+            "final_value": 696.93,
+            "profit": -303.07,
+            "return_pct": -30.31,
+            "num_trades": 90
+        },
+        "mean_reversion": {
+            "starting_balance": 1000.0,
+            "final_value": 672.71,
+            "profit": -327.29,
+            "return_pct": -32.73,
+            "num_trades": 46
+        }
+    },
+    "bitcoin-cash": {
+        "simple_moving_average": {
+            "starting_balance": 1000.0,
+            "final_value": 819.26,
+            "profit": -180.74,
+            "return_pct": -18.07,
+            "num_trades": 83
+        },
+        "mean_reversion": {
+            "starting_balance": 1000.0,
+            "final_value": 413.44,
+            "profit": -586.56,
+            "return_pct": -58.66,
+            "num_trades": 46
+        }
+    },
+    "dogecoin": {
+        "simple_moving_average": {
+            "starting_balance": 1000.0,
+            "final_value": 717.4,
+            "profit": -282.6,
+            "return_pct": -28.26,
+            "num_trades": 74
+        },
+        "mean_reversion": {
+            "starting_balance": 1000.0,
+            "final_value": 641.95,
+            "profit": -358.05,
+            "return_pct": -35.81,
+            "num_trades": 51
+        }
+    },
+    "most_profit": {
+        "coin": "litecoin",
+        "strategy": "simple_moving_average",
+        "profit": 1.21
+    }
+}
