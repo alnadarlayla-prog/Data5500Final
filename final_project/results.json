@@ -18,9 +18,9 @@
     "ethereum": {
         "simple_moving_average": {
             "starting_balance": 1000.0,
-            "final_value": 659.09,
-            "profit": -340.91,
-            "return_pct": -34.09,
+            "final_value": 658.95,
+            "profit": -341.05,
+            "return_pct": -34.1,
             "num_trades": 95
         },
         "mean_reversion": {
@@ -34,9 +34,9 @@
     "litecoin": {
         "simple_moving_average": {
             "starting_balance": 1000.0,
-            "final_value": 1001.21,
-            "profit": 1.21,
-            "return_pct": 0.12,
+            "final_value": 1001.85,
+            "profit": 1.85,
+            "return_pct": 0.18,
             "num_trades": 75
         },
         "mean_reversion": {
@@ -89,15 +89,15 @@
         },
         "mean_reversion": {
             "starting_balance": 1000.0,
-            "final_value": 641.95,
-            "profit": -358.05,
-            "return_pct": -35.81,
+            "final_value": 641.84,
+            "profit": -358.16,
+            "return_pct": -35.82,
             "num_trades": 51
         }
     },
     "most_profit": {
         "coin": "litecoin",
         "strategy": "simple_moving_average",
-        "profit": 1.21
+        "profit": 1.85
     }
 }
