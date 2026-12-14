@@ -1,9 +1,9 @@
 """crypto-currency trading simulation!
 
 trading simulations run on bitcoin, ethereum, litecoin, ripple, bitcoin-cash,
-and dogecoin, all from coingecko. utilizes simple moving avg. & mean reversion, 
-then saves results to results.json. this project applies the approach from the 
-stock trading project to crypto. 
+and dogecoin, all from coingecko. utilizes simple moving avg. & mean reversion,
+then saves results to results.json. this project applies the approach from the
+stock trading project to crypto.
 
 Run with:  python final_project/final_project.py
 """
@@ -23,19 +23,23 @@ SECONDS_BETWEEN = 15  # keeps us under 5 calls per minute
 
 
 def download_prices(coin):
-    """Return {date: price} for the past year, or {} if the download fails."""
+    """Return {date: (price, volume)} for the past year, or {} if it fails."""
     url = "https://api.coingecko.com/api/v3/coins/" + coin + "/market_chart"
     params = {"vs_currency": "usd", "days": 365, "interval": "daily"}
     for attempt in range(4):
         try:
             request = requests.get(url, params=params, timeout=30)
             if request.status_code == 200:
-                prices = {}
-                for milliseconds, price in json.loads(request.text)["prices"]:
+                data = json.loads(request.text)
+                new_data = {}
+                for (milliseconds, price), (_, volume) in zip(data["prices"],
+                                                              data["total_volumes"]):
                     day = datetime.fromtimestamp(milliseconds / 1000, timezone.utc)
-                    # today's newest price replaces the earlier one
-                    prices[day.strftime("%Y-%m-%d")] = price
-                return prices
+                    # keep only the midnight (UTC) values, which never change.
+                    # the last point in the response is a live price, so skip it
+                    if day.hour == 0:
+                        new_data.setdefault(day.strftime("%Y-%m-%d"), (price, volume))
+                return new_data
             print("  CoinGecko returned status", request.status_code)
         except (requests.RequestException, ValueError, KeyError) as error:
             print("  Download problem:", error)
@@ -45,22 +49,32 @@ def download_prices(coin):
     return {}
 
 
-def update_csv(coin, new_prices):
-    """Merge new prices into the coin's CSV file and return all saved prices."""
+def update_csv(coin, new_data):
+    """Append new days to the coin's CSV file and return {date: price}.
+
+    Rows already in the file are never changed or removed.
+    """
     path = os.path.join(FOLDER, coin + ".csv")
     prices = {}
     if os.path.exists(path):
         with open(path, newline="") as file:
             for row in csv.DictReader(file):
                 prices[row["date"]] = float(row["price"])
-    prices.update(new_prices)
-    if prices:
-        with open(path, "w", newline="") as file:
+
+    last_saved = max(prices, default="")
+    new_dates = sorted(date for date in new_data if date > last_saved)
+    if new_dates:
+        is_new_file = not os.path.exists(path)
+        with open(path, "a", newline="") as file:  # "a" means append
             writer = csv.writer(file)
-            writer.writerow(["date", "price"])
-            for date in sorted(prices):
-                writer.writerow([date, prices[date]])
-    return dict(sorted(prices.items()))
+            if is_new_file:
+                writer.writerow(["date", "price", "volume"])
+            for date in new_dates:
+                price, volume = new_data[date]
+                writer.writerow([date, price, volume])
+                prices[date] = price
+    print("  Added", len(new_dates), "new rows to", coin + ".csv")
+    return prices
 
 
 def moving_average(price, average):
