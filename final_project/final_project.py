@@ -1,9 +1,9 @@
 """crypto-currency trading simulation!
 
-trading simulations run on bitcoin, ethereum, litecoin, ripple, bitcoin-cash,
+<3 trading simulations run on bitcoin, ethereum, litecoin, ripple, bitcoin-cash,
 and dogecoin, all from coingecko. utilizes simple moving avg. & mean reversion,
 then saves results to results.json. this project applies the approach from the
-stock trading project to crypto.
+stock trading project to crypto. program wont overwrite old data <3
 
 Run with:  python final_project/final_project.py
 """
@@ -21,7 +21,7 @@ WINDOW = 5           # days used for the average
 STARTING_BALANCE = 1000.0
 SECONDS_BETWEEN = 15  # keeps us under 5 calls per minute
 
-
+# downloads one year of daily prices and volumes from coingecko 
 def download_prices(coin):
     """Return {date: (price, volume)} for the past year, or {} if it fails."""
     url = "https://api.coingecko.com/api/v3/coins/" + coin + "/market_chart"
@@ -48,7 +48,7 @@ def download_prices(coin):
             time.sleep(60)
     return {}
 
-
+# adds only new days to the coin's csv file and never changes old rows ----
 def update_csv(coin, new_data):
     """Append new days to the coin's CSV file and return {date: price}.
 
@@ -76,7 +76,7 @@ def update_csv(coin, new_data):
     print("  Added", len(new_dates), "new rows to", coin + ".csv")
     return prices
 
-
+# strategy 1: buy above the 5 day average, sell below it ----
 def moving_average(price, average):
     """Trend following: buy above the average, sell below it."""
     if price > average:
@@ -85,7 +85,7 @@ def moving_average(price, average):
         return "sell"
     return None
 
-
+# strategy 2: buy 2% below the average, sell 2% above it ----
 def mean_reversion(price, average):
     """Buy 2% below the average, sell 2% above it."""
     if price < average * 0.98:
@@ -97,7 +97,7 @@ def mean_reversion(price, average):
 
 STRATEGIES = {"simple_moving_average": moving_average, "mean_reversion": mean_reversion}
 
-
+# runs a $1000 trading simulation and returns the results ----
 def simulate(dates, prices, strategy):
     """Trade through the price history, starting with STARTING_BALANCE."""
     cash = STARTING_BALANCE
@@ -138,7 +138,7 @@ def simulate(dates, prices, strategy):
     }
     return result, signal_today
 
-
+# main component <3: get data, run both strategies, save results.json ----
 def main():
     results = {}
     summary = []
